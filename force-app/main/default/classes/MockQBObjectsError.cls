@@ -1,0 +1,37 @@
+@isTest
+global class MockQBObjectsError implements HttpCalloutMock {
+    global HTTPResponse respond(HTTPRequest req) {                
+        HttpResponse res = new HttpResponse();
+        res.setHeader('Content-Type', 'application/json');
+        if(req.getEndpoint().contains('query')) {
+            res.setBody('{'+
+             '"QueryResponse": {'+
+            '"Item": [{'+
+            '"Id": "123",'+
+            '"name": "Electornics"'+
+            '}]'+
+            '}}');
+        } else if(req.getEndpoint().contains('customer')) {
+            res.setBody('{'+
+             '"Customer": {'+
+            '"PrimaryEmailAddr": {'+
+            '"Address": "test@test.com"'+
+            '}'+
+            '}}');
+        } else if(req.getEndpoint().contains('send')) {
+            res.setBody('{'+
+             '"Invoice": {'+
+             '"DeliveryInfo": {'+
+             '"DeliveryTime": "2020-12-07T23:44:26-08:00"'+
+             '}'+
+            '}}');
+        } else if(req.getEndpoint().contains('invoice')) {
+            res.setBody('{'+
+             '"Invoice": {'+
+             '"Id": "123"'+
+            '}}');
+        }        
+        res.setStatusCode(401);
+        return res;
+    }
+}
